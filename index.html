@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Adele Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      line-height: 1.7;
+    }
+
+    
+    header {
+      background: #000;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #444;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      margin: 0;
+      color: #f5f5f5;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: #f5f5f5;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #d4af37; 
+    }
+
+
+    .hero {
+      background: url("assets/adele1.jpg") center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #d4af37;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content h2 {
+      font-size: 50px;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 20px;
+      font-style: italic;
+      color: #ccc;
+    }
+
+
+    .albums {
+      padding: 60px;
+      background: #1a1a1a;
+      text-align: center;
+      
+    }
+    .albums h2 {
+      font-size: 30px;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 40px;
+      color: #d4af37
+    }
+    .album-cards {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+    }
+    .album {
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      transition: transform 0.3s;
+      width: 250px;
+    }
+    .album img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .album:hover {
+      transform: translateY(-10px);
+    }
+    .album h3 {
+      margin: 10px 0;
+      font-family: 'Playfair Display', serif;
+      color: #d4af37;
+    }
+
+
+    .biography {
+      padding: 60px 100px;
+      background: #111;
+      text-align: center;
+    }
+    .biography h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin-bottom: 20px;
+      color: #d4af37;
+    }
+    .bio-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: justify;
+    }
+    .bio-content p {
+      margin-bottom: 20px;
+      font-size: 16px;
+      color: #ddd;
+    }
+
+
+    .timeline {
+      padding: 60px;
+      background: #1a1a1a;
+    }
+    .timeline h2 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin-bottom: 40px;
+      color: #d4af37;
+    }
+    .timeline-line {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      border-left: 2px solid #444;
+      padding-left: 30px;
+    }
+    .event {
+      margin-bottom: 30px;
+    }
+    .event h3 {
+      margin: 0;
+      font-size: 20px;
+      color: #fff;
+    }
+    .event span {
+      font-size: 14px;
+      color: #aaa;
+    }
+    .event p {
+      margin: 5px 0;
+      color: #ccc;
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 60px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .caption {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.6);
+      color: #f5f5f5;
+      text-align: center;
+      padding: 8px;
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .gallery-item:hover .caption {
+      opacity: 1;
+    }
+
+
+    footer {
+      background: #000;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      border-top: 1px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Adele</h1>
+  <nav>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#albums">Albums</a></li>
+      <li><a href="#biography">Biography</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <h2>Adele Laurie Blue Adkins</h2>
+    <p>"Hello from the other side..."</p>
+  </div>
+</section>
+
+
+<section id="albums" class="albums">
+  <h2>Iconic Albums</h2>
+  <div class="album-cards">
+    <div class="album">
+      <img src="19ad.jpeg" alt="19 Album">
+      <h3>19</h3>
+      <p>The debut album that introduced Adele to the world.</p>
+    </div>
+    <div class="album">
+      <img src="21adele.jpg" alt="21 Album">
+      <h3>21</h3>
+      <p>Breakthrough album with hits like “Rolling in the Deep”.</p>
+    </div>
+    <div class="album">
+      <img src="25ad.jpg" alt="25 Album">
+      <h3>25</h3>
+      <p>Record-breaking album featuring “Hello”.</p>
+    </div>
+    <div class="album">
+      <img src="30Adele.jpg" alt="30 Album">
+      <h3>30</h3>
+      <p>A deeply personal album about life and transformation.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="biography" class="biography">
+  <h2>Biography</h2>
+  <div class="bio-content">
+    <p>
+      Adele Laurie Blue Adkins, born 5 May 1988 in London, is one of the best-selling music artists in history. 
+      Her music blends soul, pop, and blues, known for its emotional depth and powerful vocals.
+    </p>
+    <p>
+      She has sold over 120 million records worldwide, won 16 Grammy Awards, an Academy Award and a Golden Globe. 
+      She is celebrated not only for her voice but also for her authenticity and elegance.
+    </p>
+    <p>
+        Adele is known for her warm sense of humor, quick wit, and unfiltered honesty in interviews. 
+        Fans love that she is unafraid to be herself — whether she’s cracking jokes on stage,
+        swearing casually, or laughing at her own mistakes. This makes her relatable and beloved across generations.
+    </p>
+  </div>
+</section>
+
+
+<section id="timeline" class="timeline">
+  <h2>Career Timeline</h2>
+  <div class="timeline-line">
+    <div class="event">
+      <h3>2008 – Debut Album “19”</h3>
+      <span>Grammy for Best New Artist</span>
+      <p>Adele’s career launched with soulful tracks and critical acclaim.</p>
+    </div>
+    <div class="event">
+      <h3>2011 – “21”</h3>
+      <span>Worldwide Success</span>
+      <p>Hits like “Someone Like You” and “Rolling in the Deep”.</p>
+    </div>
+    <div class="event">
+      <h3>2015 – “25”</h3>
+      <span>Record-breaking Sales</span>
+      <p>“Hello” becomes a global anthem.</p>
+    </div>
+    <div class="event">
+      <h3>2021 – “30”</h3>
+      <span>Personal Storytelling</span>
+      <p>An emotional exploration of motherhood and self-growth.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="gallery" class="gallery">
+  <div class="gallery-item"><img src="concert1.jpg"><div class="caption">Live Concert</div></div>
+  <div class="gallery-item"><img src="award.jpg.webp"><div class="caption">Awards</div></div>
+  <div class="gallery-item"><img src="adele-review.jpg.webp"><div class="caption">Tour</div></div>
+  <div class="gallery-item"><img src="90.jpeg"><div class="caption">Grammy Night</div></div>
+  <div class="gallery-item"><img src="queen.jpg.webp"><div class="caption">Queen of Hearts</div></div>
+  <div class="gallery-item"><img src="hello.jpg.webp"><div class="caption">Hello Era</div></div>
+</section>
+
+<footer>
+  © 2025 Adele Fan Page | Designed with 🎵 Inspiration
+</footer>
+
+</body>
+</html>
